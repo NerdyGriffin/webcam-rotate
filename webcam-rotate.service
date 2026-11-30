@@ -1,0 +1,20 @@
+[Unit]
+Description=webcam-rotate - lossless 180 degree rotation proxy for the MJPEG webcam
+After=network.target crowsnest.service
+Before=nginx.service
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/webcam-rotate
+ExecStart=/usr/bin/python3 /home/pi/webcam-rotate/webcam_rotate.py --listen 127.0.0.1:8080 --upstream 127.0.0.1:8084
+Restart=always
+RestartSec=2
+Environment=PYTHONUNBUFFERED=1
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
